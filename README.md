@@ -49,11 +49,23 @@ Exploration paths: Start at REPO_MESH.md → follow links to specific repo AGENT
 
 See ARCHITECTURE.md, NAMING_DOCTRINE.md, REPO_MESH.md, HERMES.md, AGENTS.md, and models/human-mind/ for full details.
 
+## Interactive Experiences (Sophisticated HTML)
+Open these self-contained, zero-dependency HTML files directly in any browser after cloning (or view raw on GitHub). Extremely high-quality scroll-driven brain exploration with animations, clickable mind modules, and direct mapping to swarm capabilities.
+
+- **Flagship Brain Explorer** (scroll + interactive SVG brain with 12 parts):  
+  https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/brain-explorer.html
+
+- **Zero-Config Template** (instant open after clone):  
+  https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/zero-config-template.html
+
+These showcase the human brain architecture + every capability in the swarm. Multiple experiences included (personal, research, premium).
+
 ## Diagrams (Visual Excellence)
 High-quality architecture and UX diagrams are available in the swarm assets (open in browser):
 - mind-intelligence-systems-architecture.html
 - research-ux-journey.html
 - agent-exploration.excalidraw
+- human-mind-model.html
 
 ## Next Steps
 See ROADMAP.md and .codex/tasks.md (MIS-* tasks).
