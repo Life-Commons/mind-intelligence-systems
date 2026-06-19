@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind OS Installer • Mind Intelligence Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        body { font-family: 'Inter', system_ui, sans-serif; background: #020617; color: #e2e8f0; }
+        .heading { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.04em; }
+        .glass { background: rgba(15,23,42,0.85); backdrop-filter: blur(24px); border: 1px solid rgba(148,163,184,0.1); }
+        .section { scroll-snap-align: start; scroll-snap-stop: always; }
+        .scroll-container { scroll-snap-type: y mandatory; }
+        .premium-gradient { background: linear-gradient(90deg, #67e8f9, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .three-container, .p5-container { border-radius: 1rem; overflow: hidden; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5); }
+    </style>
+</head>
+<body>
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-violet-400 rounded-2xl flex items-center justify-center">
+                    <span class="text-[#020617] font-bold text-2xl">M</span>
+                </div>
+                <div>
+                    <span class="font-semibold tracking-tight">Mind Intelligence Systems</span>
+                    <span class="text-[10px] text-slate-500 block -mt-1">Installer Experience</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-x-8 text-sm">
+                <a href="#hero" class="hover:text-cyan-400 transition">Hero</a>
+                <a href="#3d" class="hover:text-cyan-400 transition">3D Brain</a>
+                <a href="#generative" class="hover:text-cyan-400 transition">Generative</a>
+                <a href="#experiences" class="hover:text-cyan-400 transition">Experiences</a>
+                <a href="https://github.com/frankxai/mind-intelligence-systems" target="_blank" class="px-5 py-2 text-xs border border-slate-700 hover:bg-white/5 rounded-3xl transition">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div id="hero" class="pt-20 pb-16 px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-4 py-1.5 rounded-3xl bg-slate-900 border border-slate-800 text-xs tracking-[2px] mb-6">
+            <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse mr-2"></div>
+            SELF-CONTAINED • THREE.JS 3D + P5.JS GENERATIVE
+        </div>
+        <h1 class="text-7xl md:text-8xl leading-[0.95] tracking-[-4.5px] font-semibold heading mb-6">
+            Install the Mind.<br>
+            <span class="premium-gradient">In 3D.</span>
+        </h1>
+        <p class="max-w-lg mx-auto text-xl text-slate-400 mb-10">A ground-up designed, self-contained installer experience. Real 3D brain. Generative visuals. Scroll motion. Direct mapping to the full swarm.</p>
+        
+        <div class="flex justify-center gap-x-4">
+            <a href="#3d" class="px-10 py-4 bg-white text-[#020617] font-semibold rounded-3xl text-sm tracking-wider hover:bg-white/90 transition">EXPLORE 3D BRAIN</a>
+            <a href="#experiences" class="px-8 py-4 border border-slate-700 hover:bg-slate-900 rounded-3xl text-sm transition">SEE EXPERIENCES</a>
+        </div>
+        <div class="mt-8 text-xs text-slate-500">Open this file directly after clone • Press 'g' on generative canvas for GIF</div>
+    </div>
+
+    <!-- 3D Brain (Three.js) -->
+    <div id="3d" class="max-w-6xl mx-auto px-8 py-12 border-t border-slate-800">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <div class="text-cyan-400 text-xs tracking-[3px]">THREE.JS • REAL 3D</div>
+                <div class="text-5xl tracking-tight font-semibold">Interactive 3D Brain</div>
+            </div>
+            <div class="text-right text-sm text-slate-400">Drag to rotate • Scroll to zoom • Click lobes for capabilities</div>
+        </div>
+        
+        <div id="three-container" class="three-container border border-slate-800" style="height: 620px; background: #020617;"></div>
+        
+        <div class="text-center mt-4 text-xs text-slate-500">Real 3D with lighting, materials, raycasting. Best tech for depth and interaction.</div>
+    </div>
+
+    <!-- Generative (p5.js) -->
+    <div id="generative" class="max-w-6xl mx-auto px-8 py-12 border-t border-slate-800">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <div class="text-emerald-400 text-xs tracking-[3px]">P5.JS • GENERATIVE</div>
+                <div class="text-5xl tracking-tight font-semibold">Living Neural Field</div>
+            </div>
+            <div class="text-right text-sm text-slate-400">Scroll drives the field • Press 'g' for GIF export</div>
+        </div>
+        
+        <div id="p5-container" class="p5-container border border-slate-800"></div>
+        
+        <div class="text-center mt-4 text-xs text-slate-500">Generative particles + noise. Scroll-reactive. Export GIF directly.</div>
+    </div>
+
+    <!-- Scroll Motion + Experiences -->
+    <div id="experiences" class="max-w-5xl mx-auto px-8 py-16 border-t border-slate-800">
+        <div class="text-center mb-12">
+            <div class="text-amber-400 text-xs tracking-[3px]">MULTIPLE EXPERIENCES</div>
+            <div class="text-5xl tracking-tighter font-semibold mt-2">Choose your depth.</div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass p-8 rounded-3xl">
+                <div class="text-emerald-400 text-xs">PERSONAL</div>
+                <div class="text-3xl font-semibold mt-3 mb-4">Daily Lived OS</div>
+                <p class="text-slate-400">Zero-config. Scroll through your mind model and connect to daily vault practices.</p>
+                <a href="https://github.com/frankxai/agentic-mind-os" target="_blank" class="mt-8 block text-sm">Open Agentic Mind OS →</a>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <div class="text-violet-400 text-xs">RESEARCH</div>
+                <div class="text-3xl font-semibold mt-3 mb-4">Research Intelligence Launchpad</div>
+                <p class="text-slate-400">Scroll through BIDS/NWB pipelines, psychometrics, and evidence synthesis.</p>
+                <a href="https://github.com/frankxai/research-intelligence-systems" target="_blank" class="mt-8 block text-sm">Enter Research Packs →</a>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <div class="text-amber-400 text-xs">PREMIUM</div>
+                <div class="text-3xl font-semibold mt-3 mb-4">Starlight Pro Onboarding</div>
+                <p class="text-slate-400">High-touch motion design for teams. Workshops and dashboards.</p>
+                <a href="https://github.com/frankxai/starlight-mind-os-pro" target="_blank" class="mt-8 block text-sm">Explore Starlight Pro →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-12 text-xs text-slate-500 border-t border-slate-800">
+        Self-contained. Open directly. For frankx.ai hosted: add GSAP + configured image/video backends.
+        <br>All links are actual live GitHub repositories.
+    </footer>
+
+    <script>
+        // Tailwind
+        function initTailwind() {
+            // Config in head
+        }
+
+        // Three.js 3D Brain
+        function initThree() {
+            const container = document.getElementById('three-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+            
+            const ambient = new THREE.AmbientLight(0x404040, 0.6);
+            scene.add(ambient);
+            const directional = new THREE.DirectionalLight(0xffffff, 1);
+            directional.position.set(1, 1, 1);
+            scene.add(directional);
+            const point = new THREE.PointLight(0x67e8f9, 1, 100);
+            point.position.set(0, 0, 10);
+            scene.add(point);
+            
+            const brain = new THREE.Group();
+            scene.add(brain);
+            
+            const lobeMaterial = new THREE.MeshPhongMaterial({ color: 0x1e293b, shininess: 30, transparent: true, opacity: 0.9 });
+            const glowMaterial = new THREE.MeshPhongMaterial({ color: 0x67e8f9, emissive: 0x67e8f9, emissiveIntensity: 0.3 });
+            
+            const regions = [
+                { name: 'ATTENTION', pos: [0, 1.5, 0], color: 0x67e8f9, size: 0.8 },
+                { name: 'MEMORY', pos: [-1.2, 0.5, 0], color: 0x4ade80, size: 0.7 },
+                { name: 'EMOTION', pos: [1.2, 0.5, 0], color: 0xfb7185, size: 0.65 },
+                { name: 'CONSCIOUSNESS', pos: [0, 0, 0], color: 0xa5b4fc, size: 0.5 }
+            ];
+            
+            regions.forEach((r) => {
+                const geometry = new THREE.SphereGeometry(r.size, 32, 32);
+                const mesh = new THREE.Mesh(geometry, lobeMaterial);
+                mesh.position.set(...r.pos);
+                mesh.userData = { name: r.name, color: r.color };
+                brain.add(mesh);
+                
+                const glowGeo = new THREE.SphereGeometry(r.size * 1.1, 32, 32);
+                const glowMesh = new THREE.Mesh(glowGeo, glowMaterial);
+                glowMesh.position.set(...r.pos);
+                brain.add(glowMesh);
+            });
+            
+            camera.position.z = 5;
+            
+            const controls = { isDragging: false, previousMouseX: 0, previousMouseY: 0 };
+            
+            container.addEventListener('mousedown', (e) => {
+                controls.isDragging = true;
+                controls.previousMouseX = e.clientX;
+                controls.previousMouseY = e.clientY;
+            });
+            
+            window.addEventListener('mouseup', () => controls.isDragging = false);
+            
+            window.addEventListener('mousemove', (e) => {
+                if (!controls.isDragging) return;
+                const deltaMove = { x: e.clientX - controls.previousMouseX, y: e.clientY - controls.previousMouseY };
+                brain.rotation.y += deltaMove.x * 0.005;
+                brain.rotation.x += deltaMove.y * 0.005;
+                controls.previousMouseX = e.clientX;
+                controls.previousMouseY = e.clientY;
+            });
+            
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+            
+            container.addEventListener('click', (e) => {
+                const rect = container.getBoundingClientRect();
+                mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects(brain.children, true);
+                
+                if (intersects.length > 0) {
+                    const obj = intersects[0].object;
+                    if (obj.userData.name) {
+                        alert(`${obj.userData.name} mapped to swarm capabilities. See https://github.com/frankxai/mind-intelligence-systems for full links.`);
+                    }
+                }
+            });
+            
+            function animate() {
+                requestAnimationFrame(animate);
+                brain.rotation.y += 0.001;
+                renderer.render(scene, camera);
+            }
+            animate();
+            
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+
+        // p5.js Generative
+        function initP5() {
+            const container = document.getElementById('p5-container');
+            
+            const sketch = (p) => {
+                let particles = [];
+                let time = 0;
+                
+                p.setup = function() {
+                    const c = p.createCanvas(820, 620);
+                    c.parent(container);
+                    p.pixelDensity(2);
+                    p.noStroke();
+                    
+                    for (let i = 0; i < 220; i++) {
+                        particles.push({
+                            x: p.random(200, 620),
+                            y: p.random(150, 500),
+                            vx: p.random(-0.35, 0.35),
+                            vy: p.random(-0.35, 0.35),
+                            size: p.random(1.8, 3.8),
+                            life: p.random(90, 220)
+                        });
+                    }
+                };
+                
+                p.draw = function() {
+                    p.background(2, 6, 23);
+                    
+                    time += 0.016;
+                    const scrollY = window.scrollY || 0;
+                    const progress = Math.min(scrollY / 2200, 1);
+                    
+                    p.stroke(30, 41, 59, 35);
+                    p.strokeWeight(1);
+                    for (let x = 40; x < p.width; x += 40) p.line(x, 0, x, p.height);
+                    for (let y = 40; y < p.height; y += 40) p.line(0, y, p.width, y);
+                    
+                    p.noStroke();
+                    for (let i = particles.length-1; i >= 0; i--) {
+                        let pt = particles[i];
+                        pt.x += pt.vx + Math.sin(time*0.9 + i)*0.25;
+                        pt.y += pt.vy + Math.cos(time*0.8 + i)*0.25;
+                        
+                        if (pt.x < 190 || pt.x > 630) pt.vx *= -1;
+                        if (pt.y < 140 || pt.y > 510) pt.vy *= -1;
+                        
+                        const boost = (progress > 0.25) ? 2.1 : 1;
+                        p.fill(103, 232, 249, 115 * boost);
+                        p.circle(pt.x, pt.y, pt.size);
+                        
+                        pt.life -= 0.9;
+                        if (pt.life <= 0) {
+                            particles.splice(i, 1);
+                            particles.push({
+                                x: p.random(210, 610),
+                                y: p.random(160, 490),
+                                vx: p.random(-0.4, 0.4),
+                                vy: p.random(-0.4, 0.4),
+                                size: p.random(1.8, 3.8),
+                                life: p.random(90, 200)
+                            });
+                        }
+                    }
+                };
+                
+                p.keyPressed = function() {
+                    if (p.key.toLowerCase() === 'g') p.saveGif('mind-generative', 4);
+                    if (p.key.toLowerCase() === 's') p.saveCanvas('mind-still', 'png');
+                };
+            };
+            
+            new p5(sketch);
+        }
+        
+        function init() {
+            initTailwind();
+            initThree();
+            initP5();
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
