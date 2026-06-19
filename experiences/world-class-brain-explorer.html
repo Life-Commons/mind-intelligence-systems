@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Intelligence Systems • World-Class Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        :root { --bg: #020617; }
+        body { font-family: 'Inter', system_ui, sans-serif; background: #020617; color: #e2e8f0; }
+        .heading { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.04em; }
+        .glass { background: rgba(15,23,42,0.85); backdrop-filter: blur(24px); border: 1px solid rgba(148,163,184,0.1); }
+        .section { scroll-snap-align: start; scroll-snap-stop: always; }
+        .scroll-container { scroll-snap-type: y mandatory; }
+        .premium-gradient { background: linear-gradient(90deg, #67e8f9, #a5b4fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .neural-glow { box-shadow: 0 0 20px rgba(103,232,249,0.3); }
+        .motion { transition: all 0.6s cubic-bezier(0.23,1,0.32,1); }
+        .brain-canvas { border-radius: 1rem; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5); }
+    </style>
+</head>
+<body>
+    <!-- Fixed Nav -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-violet-400 rounded-2xl flex items-center justify-center">
+                    <span class="text-[#020617] font-bold text-2xl">M</span>
+                </div>
+                <div>
+                    <div class="font-semibold tracking-tight">Mind Intelligence Systems</div>
+                    <div class="text-[10px] text-slate-500 -mt-0.5">World-Class Designer Experience</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-x-8 text-sm">
+                <a href="#hero" class="hover:text-cyan-400 transition">Hero</a>
+                <a href="#generative" class="hover:text-cyan-400 transition">Generative Brain</a>
+                <a href="#scroll" class="hover:text-cyan-400 transition">Scroll Motion</a>
+                <a href="#experiences" class="hover:text-cyan-400 transition">Experiences</a>
+                <a href="https://github.com/frankxai/mind-intelligence-systems" target="_blank" class="px-5 py-2 text-xs border border-slate-700 hover:bg-white/5 rounded-3xl transition">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div id="hero" class="pt-20 pb-16 px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-4 py-1.5 rounded-3xl bg-slate-900 border border-slate-800 text-xs tracking-[2px] mb-6">
+            <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse mr-2"></div>
+            SELF-CONTAINED • GENERATIVE • SCROLL-DRIVEN
+        </div>
+        <h1 class="text-7xl md:text-8xl leading-[0.95] tracking-[-4.5px] font-semibold heading mb-6">
+            The Human Mind.<br>
+            <span class="premium-gradient">Engineered in Motion.</span>
+        </h1>
+        <p class="max-w-lg mx-auto text-xl text-slate-400 mb-10">A world-class, ground-up designed web experience. Generative p5.js brain. Advanced scroll motion design. Every part maps to the full swarm.</p>
+        
+        <div class="flex justify-center gap-x-4">
+            <a href="#generative" class="px-10 py-4 bg-white text-[#020617] font-semibold rounded-3xl text-sm tracking-wider hover:bg-white/90 transition">ENTER THE EXPERIENCE</a>
+            <a href="#scroll" class="px-8 py-4 border border-slate-700 hover:bg-slate-900 rounded-3xl text-sm transition">SEE SCROLL MOTION</a>
+        </div>
+        <div class="mt-8 text-xs text-slate-500">Open any .html directly • Press 'g' on canvas for GIF export • All links are live GitHub repos</div>
+    </div>
+
+    <!-- Generative Brain (p5.js World-Class) -->
+    <div id="generative" class="max-w-6xl mx-auto px-8 py-12 border-t border-slate-800">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <div class="text-cyan-400 text-xs tracking-[3px]">GENERATIVE ART • REAL-TIME</div>
+                <div class="text-5xl tracking-tight font-semibold">Living Brain Canvas</div>
+            </div>
+            <div class="text-right text-sm text-slate-400 max-w-xs">p5.js generative particles + noise. Scroll drives activation. Click regions. Export GIF.</div>
+        </div>
+        
+        <div class="flex justify-center">
+            <div id="p5-container" class="rounded-3xl overflow-hidden border border-slate-800"></div>
+        </div>
+        
+        <div class="text-center mt-4 text-xs text-slate-500">12 cognitive regions • Neural connections • Scroll-reactive • Press 'g' for GIF</div>
+    </div>
+
+    <!-- Scroll Motion Design (GSAP-like) -->
+    <div id="scroll" class="scroll-container bg-black py-8 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="sticky top-20 z-40 mb-12 text-center">
+                <div class="text-amber-400 text-xs tracking-[4px]">MOTION DESIGN • SCROLL SNAP</div>
+                <div class="text-6xl tracking-[-3px] font-semibold mt-2">Scroll to Illuminate the Mind.</div>
+            </div>
+
+            <div class="space-y-24 pb-32">
+                <!-- Attention -->
+                <div class="section min-h-[90vh] flex items-center motion" data-region="attention">
+                    <div class="grid md:grid-cols-2 gap-16 items-center">
+                        <div>
+                            <div class="text-cyan-400 text-xs tracking-[3px]">ATTENTION</div>
+                            <div class="text-7xl tracking-tighter font-semibold mt-2 mb-6">Executive Gateway</div>
+                            <p class="text-xl text-slate-400">The filter and director. Powers daily capture, focus agents, and the first layer of the personal OS.</p>
+                            <div class="mt-8">
+                                <a href="https://github.com/frankxai/agentic-mind-os/blob/main/vault-template/01_Daily" target="_blank" class="inline-flex items-center px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl text-sm">Open 01_Daily in Agentic Mind OS →</a>
+                            </div>
+                        </div>
+                        <div class="glass p-8 rounded-3xl">
+                            <div class="text-xs text-cyan-400 mb-4 tracking-widest">MAPPED CAPABILITIES</div>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between border-b border-slate-800 pb-2"><span>mind-cartographer.agent</span><span class="text-emerald-400">Core</span></div>
+                                <div class="flex justify-between border-b border-slate-800 pb-2"><span>Active Recall Generator</span><span class="text-emerald-400">Skill</span></div>
+                                <div class="flex justify-between"><span>01_Daily vault</span><span class="text-emerald-400">Lived</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory -->
+                <div class="section min-h-[90vh] flex items-center motion" data-region="memory">
+                    <div class="grid md:grid-cols-2 gap-16 items-center">
+                        <div>
+                            <div class="text-emerald-400 text-xs tracking-[3px]">MEMORY</div>
+                            <div class="text-7xl tracking-tighter font-semibold mt-2 mb-6">Canon &amp; Retrieval</div>
+                            <p class="text-xl text-slate-400">Long-term encoding and narrative. Powers personal canon, source distillation, and research evidence tables.</p>
+                            <div class="mt-8">
+                                <a href="https://github.com/frankxai/agentic-mind-os/blob/main/skills/personal-canon-builder" target="_blank" class="inline-flex items-center px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl text-sm">Open Personal Canon Builder →</a>
+                            </div>
+                        </div>
+                        <div class="glass p-8 rounded-3xl">
+                            <div class="text-xs text-emerald-400 mb-4 tracking-widest">MAPPED CAPABILITIES</div>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between border-b border-slate-800 pb-2"><span>memory-governor.agent</span><span class="text-emerald-400">Core</span></div>
+                                <div class="flex justify-between border-b border-slate-800 pb-2"><span>vault-template/03_Concepts</span><span class="text-emerald-400">Structure</span></div>
+                                <div class="flex justify-between"><span>pattern-analyst.agent</span><span class="text-emerald-400">Active</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emotion -->
+                <div class="section min-h-[90vh] flex items-center motion" data-region="emotion">
+                    <div class="grid md:grid-cols-2 gap-16 items-center">
+                        <div>
+                            <div class="text-rose-400 text-xs tracking-[3px]">EMOTION</div>
+                            <div class="text-7xl tracking-tighter font-semibold mt-2 mb-6">Affective Processing</div>
+                            <p class="text-xl text-slate-400">Construct mapping, psychometrics, and qualitative depth. Powers psychology research intelligence.</p>
+                            <div class="mt-8">
+                                <a href="https://github.com/frankxai/psychology-research-intelligence-system" target="_blank" class="inline-flex items-center px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl text-sm">Enter Psychology System →</a>
+                            </div>
+                        </div>
+                        <div class="glass p-8 rounded-3xl">
+                            <div class="text-xs text-rose-400 mb-4 tracking-widest">MAPPED CAPABILITIES</div>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between border-b border-slate-800 pb-2"><span>psychometrics-check skill</span><span class="text-emerald-400">Core</span></div>
+                                <div class="flex justify-between border-b border-slate-800 pb-2"><span>construct-mapper.agent</span><span class="text-emerald-400">Active</span></div>
+                                <div class="flex justify-between"><span>qualitative-analysis-agent</span><span class="text-emerald-400">Active</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consciousness (Core) -->
+                <div class="section min-h-[90vh] flex items-center motion" data-region="consciousness">
+                    <div>
+                        <div class="text-violet-400 text-xs tracking-[3px]">CONSCIOUSNESS</div>
+                        <div class="text-7xl tracking-tighter font-semibold mt-2 mb-6">The Integration Layer</div>
+                        <p class="text-xl max-w-xl text-slate-400">The central hub. All modules route through metacognition. This is the repo-mesh, human-mind models, and governance layer.</p>
+                        <div class="mt-8">
+                            <a href="https://github.com/frankxai/mind-intelligence-systems/blob/main/models/human-mind" target="_blank" class="inline-flex items-center px-6 py-3 border border-white/20 hover:bg-white/5 rounded-2xl text-sm">Explore Full 12-Module Model →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Multiple Experiences -->
+    <div id="experiences" class="max-w-6xl mx-auto px-8 py-20 border-t border-slate-800">
+        <div class="text-center mb-12">
+            <div class="text-amber-400 text-xs tracking-[3px]">MULTIPLE APPROACHES • DIFFERENT DEPTHS</div>
+            <div class="text-5xl tracking-tighter font-semibold mt-2">Choose your lens.</div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass p-8 rounded-3xl">
+                <div class="text-emerald-400 text-xs">PERSONAL • LIVED</div>
+                <div class="text-3xl font-semibold mt-3 mb-4">Agentic Daily Explorer</div>
+                <p class="text-slate-400">Zero-config. Scroll through your mind model and connect to daily vault practices.</p>
+                <a href="https://github.com/frankxai/agentic-mind-os" target="_blank" class="mt-8 block text-sm">Open Agentic Mind OS →</a>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <div class="text-violet-400 text-xs">RESEARCH • ENGINEERED</div>
+                <div class="text-3xl font-semibold mt-3 mb-4">Research Intelligence Launchpad</div>
+                <p class="text-slate-400">Scroll through BIDS/NWB pipelines, psychometrics, and evidence synthesis.</p>
+                <a href="https://github.com/frankxai/research-intelligence-systems" target="_blank" class="mt-8 block text-sm">Enter Research Packs →</a>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <div class="text-amber-400 text-xs">PREMIUM • GUIDED</div>
+                <div class="text-3xl font-semibold mt-3 mb-4">Starlight Pro Onboarding</div>
+                <p class="text-slate-400">High-touch motion design for teams. Workshops and dashboards.</p>
+                <a href="https://github.com/frankxai/starlight-mind-os-pro" target="_blank" class="mt-8 block text-sm">Explore Starlight Pro →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-12 text-xs text-slate-500 border-t border-slate-800">
+        Self-contained HTML. Open directly. For frankx.ai hosted version: add GSAP + configured image/video backends.
+        <br>All links are actual live GitHub repositories.
+    </footer>
+
+    <script>
+        // Tailwind
+        function initTailwind() {
+            // Config in head
+        }
+
+        // World-Class p5.js Generative Brain with Scroll Reactivity
+        let brainInstance;
+        
+        function createGenerativeBrain() {
+            const container = document.getElementById('p5-container');
+            
+            const sketch = (p) => {
+                let particles = [];
+                let regions = [];
+                let time = 0;
+                let scrollY = 0;
+                
+                p.setup = function() {
+                    const c = p.createCanvas(820, 620);
+                    c.parent(container);
+                    p.pixelDensity(2);
+                    p.noStroke();
+                    
+                    // 12 regions matching human-mind model
+                    const data = [
+                        {name:"ATTENTION", x:410, y:155, color:[103,232,249], size:58},
+                        {name:"MEMORY", x:305, y:275, color:[74,222,128], size:48},
+                        {name:"EMOTION", x:515, y:260, color:[251,113,133], size:45},
+                        {name:"MOTIVATION", x:350, y:365, color:[251,191,36], size:38},
+                        {name:"LEARNING", x:485, y:360, color:[96,165,250], size:42},
+                        {name:"BELIEF", x:275, y:425, color:[192,132,252], size:35},
+                        {name:"IDENTITY", x:535, y:420, color:[165,180,252], size:38},
+                        {name:"BEHAVIOR", x:400, y:495, color:[163,230,53], size:50},
+                        {name:"CONSCIOUSNESS", x:410, y:305, color:[103,232,249], size:30},
+                        {name:"METACOGNITION", x:545, y:300, color:[148,163,184], size:28},
+                        {name:"DECISION", x:255, y:320, color:[167,139,250], size:30},
+                        {name:"SOCIAL", x:575, y:335, color:[244,114,182], size:27}
+                    ];
+                    
+                    data.forEach(r => regions.push({...r, active: false, pulse: Math.random()*Math.PI*2}));
+                    
+                    for (let i = 0; i < 220; i++) {
+                        particles.push({
+                            x: p.random(200, 620),
+                            y: p.random(150, 500),
+                            vx: p.random(-0.35, 0.35),
+                            vy: p.random(-0.35, 0.35),
+                            size: p.random(1.8, 3.8),
+                            life: p.random(90, 220)
+                        });
+                    }
+                };
+                
+                p.draw = function() {
+                    p.background(2, 6, 23);
+                    
+                    // Subtle grid
+                    p.stroke(30, 41, 59, 35);
+                    p.strokeWeight(1);
+                    for (let x = 40; x < p.width; x += 40) p.line(x, 0, x, p.height);
+                    for (let y = 40; y < p.height; y += 40) p.line(0, y, p.width, y);
+                    
+                    time += 0.016;
+                    scrollY = window.scrollY || 0;
+                    const progress = Math.min(scrollY / 2200, 1);
+                    
+                    // Update regions from scroll
+                    regions.forEach((r, i) => {
+                        r.active = (i / regions.length) < progress * 1.15;
+                        r.pulse = r.active ? r.pulse + 0.09 : r.pulse;
+                    });
+                    
+                    // Elegant brain shape
+                    p.fill(15, 23, 42);
+                    p.stroke(71, 85, 105);
+                    p.strokeWeight(16);
+                    p.beginShape();
+                    p.vertex(275, 175);
+                    p.bezierVertex(175, 255, 195, 410, 285, 515);
+                    p.bezierVertex(375, 555, 525, 535, 585, 415);
+                    p.bezierVertex(615, 275, 565, 165, 395, 155);
+                    p.endShape(p.CLOSE);
+                    
+                    // Neural connections
+                    p.strokeWeight(1.3);
+                    for (let i = 0; i < regions.length; i++) {
+                        for (let j = i+1; j < regions.length; j++) {
+                            const r1 = regions[i];
+                            const r2 = regions[j];
+                            if (p.dist(r1.x, r1.y, r2.x, r2.y) < 290) {
+                                const a = (r1.active || r2.active) ? 155 : 40;
+                                p.stroke(103, 232, 249, a);
+                                p.line(r1.x, r1.y, r2.x, r2.y);
+                            }
+                        }
+                    }
+                    
+                    // Particles (generative neural activity)
+                    p.noStroke();
+                    for (let i = particles.length-1; i >= 0; i--) {
+                        let pt = particles[i];
+                        pt.x += pt.vx + Math.sin(time*0.9 + i)*0.25;
+                        pt.y += pt.vy + Math.cos(time*0.8 + i)*0.25;
+                        
+                        if (pt.x < 190 || pt.x > 630) pt.vx *= -1;
+                        if (pt.y < 140 || pt.y > 510) pt.vy *= -1;
+                        
+                        const boost = (progress > 0.25) ? 2.1 : 1;
+                        p.fill(103, 232, 249, 115 * boost);
+                        p.circle(pt.x, pt.y, pt.size);
+                        
+                        pt.life -= 0.9;
+                        if (pt.life <= 0) {
+                            particles.splice(i, 1);
+                            particles.push({
+                                x: p.random(210, 610),
+                                y: p.random(160, 490),
+                                vx: p.random(-0.4, 0.4),
+                                vy: p.random(-0.4, 0.4),
+                                size: p.random(1.8, 3.8),
+                                life: p.random(90, 200)
+                            });
+                        }
+                    }
+                    
+                    // Regions with glow
+                    regions.forEach(r => {
+                        const int = r.active ? 1 : 0.35 + Math.sin(r.pulse)*0.18;
+                        const sz = r.size * (r.active ? 1.18 : 1);
+                        
+                        p.fill(r.color[0], r.color[1], r.color[2], 40 * int);
+                        p.circle(r.x, r.y, sz * 2.3);
+                        
+                        p.fill(r.color[0], r.color[1], r.color[2], 175 * int);
+                        p.circle(r.x, r.y, sz);
+                        
+                        if (r.active) {
+                            p.fill(226, 232, 240);
+                            p.textAlign(p.CENTER);
+                            p.textSize(10);
+                            p.text(r.name, r.x, r.y + sz + 20);
+                        }
+                    });
+                    
+                    // Consciousness core
+                    const core = regions.find(r => r.name === "CONSCIOUSNESS");
+                    if (core) {
+                        const pulse = 0.65 + Math.sin(time * 2.8) * 0.35;
+                        p.fill(103, 232, 249, 210 * pulse);
+                        p.circle(core.x, core.y, 22);
+                    }
+                };
+                
+                p.mousePressed = function() {
+                    let closest = 0, minD = Infinity;
+                    regions.forEach((r, i) => {
+                        const d = p.dist(p.mouseX, p.mouseY, r.x, r.y);
+                        if (d < minD) { minD = d; closest = i; }
+                    });
+                    regions[closest].active = true;
+                    setTimeout(() => { if (regions[closest]) regions[closest].active = false; }, 1600);
+                };
+                
+                p.keyPressed = function() {
+                    if (p.key.toLowerCase() === 'g') p.saveGif('mind-generative-brain', 4);
+                    if (p.key.toLowerCase() === 's') p.saveCanvas('mind-brain-still', 'png');
+                };
+            };
+            
+            brainInstance = new p5(sketch);
+            
+            // Scroll drives the sketch
+            window.addEventListener('scroll', () => {});
+        }
+        
+        function initScrollMotion() {
+            const sections = document.querySelectorAll('.motion');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.35 });
+            
+            sections.forEach(s => {
+                s.style.opacity = '0.25';
+                s.style.transform = 'translateY(50px)';
+                s.style.transition = 'all 750ms cubic-bezier(0.23,1,0.32,1)';
+                observer.observe(s);
+            });
+        }
+        
+        function init() {
+            initTailwind();
+            createGenerativeBrain();
+            initScrollMotion();
+            console.log('%c[World-Class] Ground-up designer excellence initialized. p5.js generative + scroll motion design.', 'color:#64748b');
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
