@@ -71,3 +71,16 @@ High-quality architecture and UX diagrams are available in the swarm assets (ope
 See ROADMAP.md and .codex/tasks.md (MIS-* tasks).
 
 This is the foundation for excellence in agentic mind and research intelligence. All repos follow the same high bar.
+## Interactive Experiences — World-Class Designer Excellence
+Self-contained, zero-dependency HTML files (open directly after clone or via raw GitHub). 
+
+**Premium Scroll-Motion Brain Explorer** (p5.js generative art + advanced CSS motion design, scroll-snap, real-time reactivity, built-in GIF export):
+https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/brain-motion-explorer.html
+
+**Flagship Interactive Brain Explorer** (SVG + detailed panels):
+https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/brain-explorer.html
+
+**Zero-Config Template**:
+https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/zero-config-template.html
+
+These deliver world-class scroll motion, generative visuals, and direct mapping to every capability in the swarm. For hosted production on frankx.ai, layer GSAP + real video/image assets generated via configured backends.
