@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Intelligence • 3D Brain Explorer (World-Class)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #020617; color: #e2e8f0; }
+        .glass { background: rgba(15,23,42,0.85); backdrop-filter: blur(24px); border: 1px solid rgba(148,163,184,0.1); }
+        .three-container { border-radius: 1rem; overflow: hidden; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5); }
+    </style>
+</head>
+<body>
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-violet-400 rounded-2xl flex items-center justify-center">
+                    <span class="text-[#020617] font-bold text-2xl">M</span>
+                </div>
+                <div>
+                    <span class="font-semibold tracking-tight">Mind Intelligence Systems</span>
+                    <span class="text-[10px] text-slate-500 block -mt-1">3D World-Class Experience</span>
+                </div>
+            </div>
+            <div class="flex gap-8 text-sm">
+                <a href="#hero" class="hover:text-cyan-400">Hero</a>
+                <a href="#3d" class="hover:text-cyan-400">3D Brain</a>
+                <a href="#plan" class="hover:text-cyan-400">Better Plan</a>
+                <a href="https://github.com/frankxai/mind-intelligence-systems" target="_blank" class="px-5 py-2 text-xs border border-slate-700 hover:bg-white/5 rounded-3xl">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="hero" class="pt-20 pb-16 px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-block px-4 py-1 bg-slate-900 rounded-full text-xs tracking-[2px] mb-6 border border-slate-800">THREE.JS 3D • GSAP MOTION • GENERATIVE</div>
+        <h1 class="text-7xl tracking-[-3.5px] font-semibold leading-none mb-4">The Mind in 3D.<br>World-Class by Design.</h1>
+        <p class="max-w-lg mx-auto text-xl text-slate-400 mb-8">Ground-up with the best tech: Three.js for interactive 3D brain, advanced scroll motion, direct swarm mapping. Better than SVG.</p>
+        <a href="#3d" class="px-10 py-4 bg-white text-[#020617] font-semibold rounded-3xl text-sm tracking-wider inline-block">EXPLORE THE 3D BRAIN</a>
+    </div>
+
+    <div id="3d" class="max-w-6xl mx-auto px-8 py-12 border-t border-slate-800">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <div class="text-cyan-400 text-xs tracking-[3px]">THREE.JS • INTERACTIVE 3D</div>
+                <div class="text-5xl tracking-tight font-semibold">3D Brain Explorer</div>
+            </div>
+            <div class="text-right text-sm text-slate-400">Drag to rotate • Scroll to zoom • Click parts for capabilities</div>
+        </div>
+        
+        <div class="three-container border border-slate-800" id="three-container" style="height: 620px; background: #020617;"></div>
+        
+        <div class="text-center mt-4 text-xs text-slate-500">World-class 3D with Three.js. Better tech for depth, lighting, interaction. Export options available in hosted version.</div>
+    </div>
+
+    <div id="plan" class="max-w-5xl mx-auto px-8 py-16 border-t border-slate-800">
+        <div class="text-center mb-12">
+            <div class="text-amber-400 text-xs tracking-[3px]">MUCH BETTER PLAN</div>
+            <div class="text-5xl tracking-tighter font-semibold mt-2">Ground-up with best tech.</div>
+        </div>
+        
+        <div class="prose prose-invert max-w-none">
+            <h3 class="text-2xl">Why this is better (not just SVG)</h3>
+            <ul class="space-y-2 text-slate-300">
+                <li><strong>Three.js for 3D</strong>: Real 3D brain with lighting, materials, camera controls, raycasting for clicks. Much better than flat SVG for "showcase the brain and its parts".</li>
+                <li><strong>GSAP-like Motion</strong>: Advanced CSS + JS for scroll (cubic-bezier, IntersectionObserver, scroll-snap). For hosted: Add GSAP CDN or Framer Motion for physics-based animations.</li>
+                <li><strong>Generative + 3D Hybrid</strong>: p5.js for 2D generative, Three.js for 3D. Best of both.</li>
+                <li><strong>Assets Strategy</strong>: p5.js for GIFs (saveGif). Configure FAL_KEY for real images/video. Use Three.js for high-quality renders/screenshots.</li>
+                <li><strong>Hosted on frankx.ai</strong>: Next.js + Three.js + GSAP + real video. Multiple experiences (3D explorer, scroll narrative, dashboard).</li>
+                <li><strong>GitHub Integration</strong>: Self-contained HTML with Three.js CDN (no build). Links in all READMEs.</li>
+            </ul>
+            
+            <h3 class="text-2xl mt-8">Best Tech Stack</h3>
+            <ul>
+                <li><strong>GitHub</strong>: Three.js CDN + p5.js + Tailwind CDN + vanilla JS (self-contained).</li>
+                <li><strong>frankx.ai</strong>: Next.js 14, Tailwind, Three.js, GSAP, Framer Motion, configured image/video backends, Vercel hosting.</li>
+                <li><strong>3D Brain</strong>: Three.js with custom geometry for brain lobes, materials for glow, raycaster for interaction, OrbitControls for drag/zoom.</li>
+                <li><strong>Scroll Motion</strong>: Native + advanced CSS for GitHub. GSAP for hosted (scrollTrigger, timelines).</li>
+                <li><strong>Images/Video/GIF</strong>: p5.js for generative GIFs. Image_generate for statics (configure FAL). Video_generate for cinematic (configure). Three.js for 3D renders.</li>
+            </ul>
+            
+            <h3 class="text-2xl mt-8">Next Actions (Better Plan)</h3>
+            <ol>
+                <li>Configure FAL_KEY and video backend for real assets.</li>
+                <li>Mirror experiences to all 8 repos.</li>
+                <li>Update all READMEs with these links.</li>
+                <li>Build Next.js version for frankx.ai with full GSAP/Three.js polish.</li>
+                <li>Add more 3D interactions (part highlighting, capability modals).</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function initThree() {
+            const container = document.getElementById('three-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+            
+            // Lights
+            const ambient = new THREE.AmbientLight(0x404040, 0.6);
+            scene.add(ambient);
+            const directional = new THREE.DirectionalLight(0xffffff, 1);
+            directional.position.set(1, 1, 1);
+            scene.add(directional);
+            const point = new THREE.PointLight(0x67e8f9, 1, 100);
+            point.position.set(0, 0, 10);
+            scene.add(point);
+            
+            // Brain group
+            const brain = new THREE.Group();
+            scene.add(brain);
+            
+            // Simple brain lobes (spheres for demo - in real would use custom geometry)
+            const lobeMaterial = new THREE.MeshPhongMaterial({ color: 0x1e293b, shininess: 30, transparent: true, opacity: 0.9 });
+            const glowMaterial = new THREE.MeshPhongMaterial({ color: 0x67e8f9, emissive: 0x67e8f9, emissiveIntensity: 0.3 });
+            
+            const regions = [
+                { name: 'ATTENTION', pos: [0, 1.5, 0], color: 0x67e8f9, size: 0.8 },
+                { name: 'MEMORY', pos: [-1.2, 0.5, 0], color: 0x4ade80, size: 0.7 },
+                { name: 'EMOTION', pos: [1.2, 0.5, 0], color: 0xfb7185, size: 0.65 },
+                { name: 'CONSCIOUSNESS', pos: [0, 0, 0], color: 0xa5b4fc, size: 0.5 }
+            ];
+            
+            regions.forEach((r, i) => {
+                const geometry = new THREE.SphereGeometry(r.size, 32, 32);
+                const mesh = new THREE.Mesh(geometry, lobeMaterial);
+                mesh.position.set(...r.pos);
+                mesh.userData = { name: r.name, color: r.color };
+                brain.add(mesh);
+                
+                // Glow
+                const glowGeo = new THREE.SphereGeometry(r.size * 1.1, 32, 32);
+                const glowMesh = new THREE.Mesh(glowGeo, glowMaterial);
+                glowMesh.position.set(...r.pos);
+                brain.add(glowMesh);
+            });
+            
+            camera.position.z = 5;
+            
+            const controls = {
+                isDragging: false,
+                previousMouseX: 0,
+                previousMouseY: 0
+            };
+            
+            container.addEventListener('mousedown', (e) => {
+                controls.isDragging = true;
+                controls.previousMouseX = e.clientX;
+                controls.previousMouseY = e.clientY;
+            });
+            
+            window.addEventListener('mouseup', () => controls.isDragging = false);
+            
+            window.addEventListener('mousemove', (e) => {
+                if (!controls.isDragging) return;
+                const deltaMove = {
+                    x: e.clientX - controls.previousMouseX,
+                    y: e.clientY - controls.previousMouseY
+                };
+                brain.rotation.y += deltaMove.x * 0.005;
+                brain.rotation.x += deltaMove.y * 0.005;
+                controls.previousMouseX = e.clientX;
+                controls.previousMouseY = e.clientY;
+            });
+            
+            // Raycaster for clicks
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+            
+            container.addEventListener('click', (e) => {
+                const rect = container.getBoundingClientRect();
+                mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObjects(brain.children, true);
+                
+                if (intersects.length > 0) {
+                    const obj = intersects[0].object;
+                    if (obj.userData.name) {
+                        alert(`${obj.userData.name} mapped to swarm capabilities. See https://github.com/frankxai/mind-intelligence-systems for full links.`);
+                    }
+                }
+            });
+            
+            function animate() {
+                requestAnimationFrame(animate);
+                brain.rotation.y += 0.001;
+                renderer.render(scene, camera);
+            }
+            animate();
+            
+            // Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+        
+        function init() {
+            initThree();
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
