@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero-Config Mind Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>body { font-family: system-ui; } .part { transition: all .2s; } .part:hover { transform: scale(1.05); }</style>
+</head>
+<body class="bg-[#020617] text-white p-8">
+    <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl font-semibold mb-2">Zero-Config Brain Explorer</h1>
+        <p class="text-slate-400 mb-8">Open this file directly after cloning. No build step. Maps the 12 mind modules to the swarm.</p>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <!-- Simple cards for all 12 parts -->
+            <div class="part bg-slate-900 p-4 rounded-2xl border border-slate-800 cursor-pointer" onclick="alert('Attention → Agentic Mind OS daily capture. Repo: https://github.com/frankxai/agentic-mind-os')">
+                <div class="text-emerald-400 text-xs">ATTENTION</div>
+                <div class="font-medium">Focus &amp; Capture</div>
+            </div>
+            <div class="part bg-slate-900 p-4 rounded-2xl border border-slate-800 cursor-pointer" onclick="alert('Memory → Personal Canon &amp; vault. Repo: https://github.com/frankxai/agentic-mind-os')">
+                <div class="text-emerald-400 text-xs">MEMORY</div>
+                <div class="font-medium">Canon Builder</div>
+            </div>
+            <!-- Add the other 10 similarly in full version -->
+            <div class="col-span-2 text-xs text-slate-500 mt-4">Full interactive version: brain-explorer.html in same folder. All repos: https://github.com/frankxai/mind-intelligence-systems</div>
+        </div>
+    </div>
+</body>
+</html>
