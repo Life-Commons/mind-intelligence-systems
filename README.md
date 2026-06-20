@@ -4,6 +4,20 @@
 
 Mind Intelligence Systems is the canonical portfolio for building, deploying, and evolving personal second brains and research intelligence tools. It follows a strict naming doctrine: **OS is lived. System is engineered. Systems is a category.**
 
+## World-Class Interactive Experience
+A designer-led, motion-first E2E web experience built for the swarm:
+
+**https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/world-class-brain-experience.html**
+
+Features:
+- GSAP ScrollTrigger + premium scroll motion (parallax, stagger, snap, progress)
+- Generative p5.js neural field brain canvas (particles, connections, interactive glowing regions)
+- Click any mind module to dive into mapped capabilities + direct GitHub repo links
+- Multiple sophisticated experiences (Personal, Research, Premium)
+- Zero-config — open the HTML directly after cloning
+
+This is the flagship "install" and exploration surface. World-class designer excellence with cinematic motion design. Open it after cloning for the full scroll experience.
+
 ## Purpose
 This repo defines the entire swarm:
 - Personal lived experience via **Agentic Mind OS**
@@ -49,19 +63,8 @@ Exploration paths: Start at REPO_MESH.md → follow links to specific repo AGENT
 
 See ARCHITECTURE.md, NAMING_DOCTRINE.md, REPO_MESH.md, HERMES.md, AGENTS.md, and models/human-mind/ for full details.
 
-## Interactive Experiences (Sophisticated HTML)
-Open these self-contained, zero-dependency HTML files directly in any browser after cloning (or view raw on GitHub). Extremely high-quality scroll-driven brain exploration with animations, clickable mind modules, and direct mapping to swarm capabilities.
-
-- **Flagship Brain Explorer** (scroll + interactive SVG brain with 12 parts):  
-  https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/brain-explorer.html
-
-- **Zero-Config Template** (instant open after clone):  
-  https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/zero-config-template.html
-
-These showcase the human brain architecture + every capability in the swarm. Multiple experiences included (personal, research, premium).
-
-## Diagrams (Visual Excellence)
-High-quality architecture and UX diagrams are available in the swarm assets (open in browser):
+## Diagrams & Visuals (World-Class Designer Excellence)
+- https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/world-class-brain-experience.html (GSAP + p5.js generative)
 - mind-intelligence-systems-architecture.html
 - research-ux-journey.html
 - agent-exploration.excalidraw
@@ -71,16 +74,3 @@ High-quality architecture and UX diagrams are available in the swarm assets (ope
 See ROADMAP.md and .codex/tasks.md (MIS-* tasks).
 
 This is the foundation for excellence in agentic mind and research intelligence. All repos follow the same high bar.
-## Interactive Experiences — World-Class Designer Excellence
-Self-contained, zero-dependency HTML files (open directly after clone or via raw GitHub). 
-
-**Premium Scroll-Motion Brain Explorer** (p5.js generative art + advanced CSS motion design, scroll-snap, real-time reactivity, built-in GIF export):
-https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/brain-motion-explorer.html
-
-**Flagship Interactive Brain Explorer** (SVG + detailed panels):
-https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/brain-explorer.html
-
-**Zero-Config Template**:
-https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/zero-config-template.html
-
-These deliver world-class scroll motion, generative visuals, and direct mapping to every capability in the swarm. For hosted production on frankx.ai, layer GSAP + real video/image assets generated via configured backends.

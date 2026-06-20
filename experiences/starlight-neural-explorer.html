@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Intelligence Systems • Starlight Neural Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --bg: #020617;
+            --font-display: 'Outfit', 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .heading-font {
+            font-family: var(--font-display);
+            letter-spacing: -0.03em;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(8, 14, 36, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(148, 163, 184, 0.08);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(148, 163, 184, 0.06);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .glass-card:hover {
+            background: rgba(15, 23, 42, 0.7);
+            border-color: rgba(103, 232, 249, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(103, 232, 249, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .active-card {
+            background: rgba(15, 23, 42, 0.85);
+            border-color: rgba(103, 232, 249, 0.5);
+            box-shadow: 0 0 25px rgba(103, 232, 249, 0.15);
+        }
+
+        /* Premium Shimmer text */
+        .shimmer-text {
+            background: linear-gradient(90deg, #e0f2fe, #67e8f9, #c084fc, #e0f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: textShimmer 6s linear infinite;
+        }
+
+        @keyframes textShimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Hero Background Overlay */
+        .hero-bg-art {
+            background-image: url('assets/neural_universe.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            mix-blend-mode: color-dodge;
+        }
+
+        /* Horizontal navigation active state */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #67e8f9;
+            transition: width 0.3s, left 0.3s;
+        }
+        .nav-link.active {
+            color: #67e8f9;
+        }
+        .nav-link.active::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* WebGL container handles */
+        #webgl-canvas-container {
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+        #webgl-canvas-container.interactive {
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- WebGL Canvas Container -->
+    <div id="webgl-canvas-container" class="fixed inset-0 z-10 w-full h-full opacity-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-500 flex items-center justify-center shadow-lg shadow-cyan-500/10">
+                    <span class="text-[#020617] font-bold text-xl font-mono">S</span>
+                </div>
+                <div>
+                    <div class="font-semibold tracking-tight heading-font text-white">Starlight Intelligence</div>
+                    <div class="text-[10px] text-slate-500 -mt-0.5 uppercase tracking-wider font-mono">Cognitive Swarm OS</div>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-x-8 text-sm">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#swarm-mesh" class="nav-link">Swarm Mesh</a>
+                <a href="#interactive-brain" class="nav-link">Neural Explorer</a>
+                <a href="#templates" class="nav-link">Templates</a>
+                
+                <a href="https://github.com/frankxai/mind-intelligence-systems" target="_blank" 
+                   class="px-5 py-2 text-xs font-semibold border border-slate-800 hover:bg-slate-900 rounded-3xl flex items-center gap-x-2 transition-all hover:border-cyan-400/40 text-slate-300 hover:text-white">
+                    <span>View GitHub Hub</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Sections -->
+    <main class="relative z-20">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="min-h-screen relative flex items-center justify-center px-6 overflow-hidden">
+            <div class="absolute inset-0 hero-bg-art"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/50 to-transparent"></div>
+            
+            <div class="max-w-5xl mx-auto text-center relative z-10 pt-20">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-[10px] tracking-[3px] font-mono mb-8 uppercase text-cyan-400">
+                    <div class="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-ping"></div>
+                    Integrated Swarm Canon v3
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl leading-[0.95] tracking-[-3.5px] font-bold heading-font mb-6 text-white">
+                    The Cognitive Model<br>
+                    <span class="shimmer-text">Made Visual.</span>
+                </h1>
+                
+                <p class="max-w-2xl mx-auto text-lg md:text-xl text-slate-400 mb-10 font-light leading-relaxed">
+                    A cinematic, scroll-driven interactive exploration of the **12 Human Mind Modules**. Discover how neural cognitive layers map to automated workflows and specialized repositories.
+                </p>
+                
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="#interactive-brain" 
+                       class="px-10 py-4 bg-white text-[#020617] hover:bg-cyan-100 rounded-3xl font-semibold text-sm tracking-wide transition-all shadow-xl shadow-white/5 hover:scale-105">
+                        ENTER THE EXPLORER
+                    </a>
+                    <a href="https://github.com/frankxai/mind-intelligence-systems" target="_blank"
+                       class="px-8 py-4 border border-slate-800 hover:bg-slate-900 rounded-3xl font-semibold text-sm tracking-wide text-slate-300 hover:text-white transition-all hover:border-slate-700">
+                        CLONE REPOSITORIES
+                    </a>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-6 max-w-lg mx-auto mt-20 text-slate-500 font-mono text-[10px] tracking-wider uppercase">
+                    <div class="border-r border-slate-900">12 MIND MODULES</div>
+                    <div class="border-r border-slate-900">8 LINKED REPOSITORIES</div>
+                    <div>ZERO CONFIG INSTALL</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Swarm Mesh Overview -->
+        <section id="swarm-mesh" class="py-32 px-6 border-t border-slate-950 bg-[#020617]">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="text-cyan-400 text-xs tracking-[3px] font-mono uppercase mb-4">THE REPOSITORIES</div>
+                        <h2 class="text-4xl md:text-5xl font-bold heading-font tracking-tight text-white mb-6">
+                            Eight Repos.<br>One Cognitive Engine.
+                        </h2>
+                        <p class="text-slate-400 text-lg font-light leading-relaxed mb-8">
+                            Every capability in the Starlight ecosystem is deliberately mapped to real structures of human cognition. We partition research, memory governors, and daily execution scripts into interconnected repositories.
+                        </p>
+                        
+                        <div class="glass-panel p-6 rounded-3xl border border-slate-900">
+                            <div class="font-mono text-xs text-cyan-400 mb-2">FOUNDER STATEMENT:</div>
+                            <p class="text-xs text-slate-400 leading-relaxed italic">
+                                "This is the primary living location. No premature separate repo fragmentation. We model the modules directly inside models/human-mind/ and cross-leverage the Starlight guardians."
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="https://github.com/frankxai/agentic-mind-os" target="_blank" class="glass-card p-6 rounded-3xl block">
+                            <div class="text-xs font-mono text-emerald-400 uppercase tracking-widest mb-2">agentic-mind-os</div>
+                            <div class="font-semibold text-lg text-white mb-1.5">Daily Lived OS</div>
+                            <p class="text-slate-400 text-xs">Morning captures, concept logs, memory governors, and personal canonical vaults.</p>
+                        </a>
+                        <a href="https://github.com/frankxai/research-intelligence-systems" target="_blank" class="glass-card p-6 rounded-3xl block">
+                            <div class="text-xs font-mono text-cyan-400 uppercase tracking-widest mb-2">research-intelligence-systems</div>
+                            <div class="font-semibold text-lg text-white mb-1.5">Evidence Engine</div>
+                            <p class="text-slate-400 text-xs">Systematic literature reviews, claim graphs, and automated evidence synthesis.</p>
+                        </a>
+                        <a href="https://github.com/frankxai/psychology-research-intelligence-system" target="_blank" class="glass-card p-6 rounded-3xl block">
+                            <div class="text-xs font-mono text-rose-400 uppercase tracking-widest mb-2">psychology-research</div>
+                            <div class="font-semibold text-lg text-white mb-1.5">Behavioral Analysis</div>
+                            <p class="text-slate-400 text-xs">Construct mapping, psychometric checkers, and qualitative depth algorithms.</p>
+                        </a>
+                        <a href="https://github.com/frankxai/starlight-mind-os-pro" target="_blank" class="glass-card p-6 rounded-3xl block">
+                            <div class="text-xs font-mono text-violet-400 uppercase tracking-widest mb-2">starlight-mind-os-pro</div>
+                            <div class="font-semibold text-lg text-white mb-1.5">Starlight Pro</div>
+                            <p class="text-slate-400 text-xs">Premium client onboarding portals, team dashboards, and workshop runtimes.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Scroll-Driven Interactive Explorer Section -->
+        <section id="interactive-brain" class="relative z-30 min-h-screen py-24 border-t border-slate-950 bg-black/60">
+            <div class="max-w-7xl mx-auto px-6">
+                
+                <div class="text-center mb-20">
+                    <div class="text-cyan-400 text-xs tracking-[4px] font-mono uppercase mb-4">NEURAL EXPLORER</div>
+                    <h2 class="text-4xl md:text-6xl font-bold heading-font tracking-tight text-white mb-6">
+                        Explore the Cognitive Architecture
+                    </h2>
+                    <p class="text-slate-400 max-w-xl mx-auto font-light text-lg">
+                        Scroll slowly down to rotate the neural field and focus on specific lobes. Click markers to reveal deep codebase links.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Left: Scroll Snap Cards -->
+                    <div class="lg:col-span-6 space-y-8 pr-0 lg:pr-8 py-10" id="scroll-cards-container">
+                        
+                        <!-- Module 1: Attention -->
+                        <div class="glass-panel p-8 rounded-3xl scroll-card opacity-40 transition-opacity duration-500" data-module="attention">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono rounded-full uppercase">01 • Executive</span>
+                                <span class="text-xs text-slate-500 font-mono">models/human-mind/attention.md</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-white mb-4 heading-font">Attention Lobe</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                The selector and filtering gateway of the human mind model. Directs incoming data, feeds the daily task prioritizer, and drives active focus workflows.
+                            </p>
+                            <div class="space-y-2 mb-6">
+                                <div class="flex items-center gap-x-2 text-xs text-slate-300">
+                                    <span class="text-cyan-400">→</span> <span>`mind-cartographer.agent`</span>
+                                </div>
+                                <div class="flex items-center gap-x-2 text-xs text-slate-300">
+                                    <span class="text-cyan-400">→</span> <span>`01_Daily` capture vault structure</span>
+                                </div>
+                            </div>
+                            <a href="https://github.com/frankxai/agentic-mind-os" target="_blank" class="text-xs text-cyan-400 hover:underline">Open Lived OS Repo →</a>
+                        </div>
+
+                        <!-- Module 2: Memory -->
+                        <div class="glass-panel p-8 rounded-3xl scroll-card opacity-40 transition-opacity duration-500" data-module="memory">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono rounded-full uppercase">02 • Storage</span>
+                                <span class="text-xs text-slate-500 font-mono">models/human-mind/memory.md</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-white mb-4 heading-font">Memory Lobe</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Long-term encoding, concept semantic links, and retrieval governors. Feeds the personal canonical knowledge vault and schedules active spaced reviews.
+                            </p>
+                            <div class="space-y-2 mb-6">
+                                <div class="flex items-center gap-x-2 text-xs text-slate-300">
+                                    <span class="text-emerald-400">→</span> <span>`memory-governor.agent`</span>
+                                </div>
+                                <div class="flex items-center gap-x-2 text-xs text-slate-300">
+                                    <span class="text-emerald-400">→</span> <span>`personal-canon-builder` skill</span>
+                                </div>
+                            </div>
+                            <a href="https://github.com/frankxai/awesome-mind-agent-skills" target="_blank" class="text-xs text-emerald-400 hover:underline">Open Agent Skills Repo →</a>
+                        </div>
+
+                        <!-- Module 3: Emotion -->
+                        <div class="glass-panel p-8 rounded-3xl scroll-card opacity-40 transition-opacity duration-500" data-module="emotion">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono rounded-full uppercase">03 • Affective</span>
+                                <span class="text-xs text-slate-500 font-mono">models/human-mind/emotion.md</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-white mb-4 heading-font">Emotion Lobe</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Emotional regulation and affective state mapping. Essential for parsing qualitative psychometrics and structuring human-centric communication tunnels.
+                            </p>
+                            <div class="space-y-2 mb-6">
+                                <div class="flex items-center gap-x-2 text-xs text-slate-300">
+                                    <span class="text-rose-400">→</span> <span>`psychometrics-check` validation skill</span>
+                                </div>
+                                <div class="flex items-center gap-x-2 text-xs text-slate-300">
+                                    <span class="text-rose-400">→</span> <span>`construct-mapper.agent`</span>
+                                </div>
+                            </div>
+                            <a href="https://github.com/frankxai/psychology-research-intelligence-system" target="_blank" class="text-xs text-rose-400 hover:underline">Open Psychology Repo →</a>
+                        </div>
+
+                        <!-- Module 4: Consciousness -->
+                        <div class="glass-panel p-8 rounded-3xl scroll-card opacity-40 transition-opacity duration-500" data-module="consciousness">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 bg-violet-500/10 border border-violet-500/20 text-violet-400 text-xs font-mono rounded-full uppercase">04 • Integration</span>
+                                <span class="text-xs text-slate-500 font-mono">models/human-mind/consciousness.md</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-white mb-4 heading-font">Consciousness Core</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                The integration layer of the entire swarm. Holds the registry, maps dependencies in the repo-mesh structure, and defines overall governance constraints.
+                            </p>
+                            <div class="space-y-2 mb-6">
+                                <div class="flex items-center gap-x-2 text-xs text-slate-300">
+                                    <span class="text-violet-400">→</span> <span>`repo-mesh.yaml` dependency graph</span>
+                                </div>
+                                <div class="flex items-center gap-x-2 text-xs text-slate-300">
+                                    <span class="text-violet-400">→</span> <span>`AGENTS.md` runtime governance</span>
+                                </div>
+                            </div>
+                            <a href="https://github.com/frankxai/mind-intelligence-systems" target="_blank" class="text-xs text-violet-400 hover:underline">Open Umbrella Repo →</a>
+                        </div>
+
+                    </div>
+
+                    <!-- Right: Sticky UI Detail Panel -->
+                    <div class="lg:col-span-6 sticky top-28 hidden lg:block">
+                        <div class="glass-panel p-8 rounded-3xl" id="floating-detail-panel">
+                            <div class="text-center py-20" id="panel-placeholder">
+                                <div class="w-16 h-16 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto mb-6">
+                                    <span class="text-cyan-400 animate-pulse text-lg">⚙</span>
+                                </div>
+                                <div class="font-semibold text-white mb-2">Select a Brain Part</div>
+                                <p class="text-xs text-slate-500 max-w-xs mx-auto">Scroll to light up the lobes or hover and click a marker node inside the WebGL neural viewport.</p>
+                            </div>
+                            
+                            <div id="panel-content" class="hidden">
+                                <div class="flex items-center justify-between border-b border-slate-900 pb-4 mb-6">
+                                    <div>
+                                        <span id="panel-badge" class="px-3 py-1 text-xs font-mono rounded-full uppercase"></span>
+                                        <h3 id="panel-title" class="text-3xl font-bold text-white mt-3 heading-font"></h3>
+                                    </div>
+                                    <span id="panel-file" class="text-xs text-slate-500 font-mono"></span>
+                                </div>
+                                <p id="panel-desc" class="text-slate-300 text-sm leading-relaxed mb-6"></p>
+                                
+                                <div class="mb-6">
+                                    <div class="text-[10px] tracking-wider uppercase text-slate-500 font-mono mb-3">Capabilities</div>
+                                    <div id="panel-caps" class="space-y-2"></div>
+                                </div>
+                                
+                                <div class="flex gap-x-4">
+                                    <a id="panel-repo-btn" href="#" target="_blank" 
+                                       class="flex-1 text-center py-3 bg-cyan-400 hover:bg-cyan-300 text-[#020617] rounded-2xl text-xs font-semibold tracking-wide transition-all">
+                                        OPEN CODEBASE REPOSITORY
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. Versatile Templates -->
+        <section id="templates" class="py-32 px-6 border-t border-slate-950 bg-[#020617]">
+            <div class="max-w-6xl mx-auto text-center">
+                <div class="text-cyan-400 text-xs tracking-[3px] font-mono uppercase mb-4">DEPLOYMENT TEMPLATES</div>
+                <h2 class="text-4xl md:text-5xl font-bold heading-font tracking-tight text-white mb-6">
+                    Zero Config. Portable.
+                </h2>
+                <p class="text-slate-400 max-w-xl mx-auto font-light text-lg mb-16">
+                    Launch the self-contained HTML locally without node modules, or drop the React/Next.js component directly into your web app.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-8 text-left">
+                    <div class="glass-panel p-8 rounded-3xl border border-slate-900">
+                        <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center mb-6">
+                            <span class="text-xl font-bold font-mono">H</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 heading-font">Self-Contained HTML</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Zero dependencies. Download the file, double-click to open locally, and launch immediately in any modern web browser.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-y-2 font-mono mb-8">
+                            <li>• CDN loaded (Tailwind, Three.js, GSAP)</li>
+                            <li>• Fully interactive Point Cloud</li>
+                            <li>• Lightweight local file footprint</li>
+                        </ul>
+                        <a href="https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/starlight-neural-explorer.html" target="_blank" 
+                           class="inline-block px-6 py-3 border border-slate-800 hover:bg-slate-900 rounded-2xl text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                            Download HTML File
+                        </a>
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-3xl border border-slate-900">
+                        <div class="w-12 h-12 bg-violet-500/10 border border-violet-500/20 text-violet-400 rounded-2xl flex items-center justify-center mb-6">
+                            <span class="text-xl font-bold font-mono">N</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3 heading-font">Next.js React Component</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Drop this portable TSX component directly into Vite or Next.js codebases. Perfect for dashboards and design labs.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-y-2 font-mono mb-8">
+                            <li>• TypeScript & ESLint compliant</li>
+                            <li>• Integrates with Framer Motion & Tailwind</li>
+                            <li>• Easily customized via React props</li>
+                        </ul>
+                        <a href="https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/StarlightNeuralExplorer.tsx" target="_blank" 
+                           class="inline-block px-6 py-3 border border-slate-800 hover:bg-slate-900 rounded-2xl text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                            View React Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-950 bg-[#020512] py-16 text-xs text-slate-600">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-y-6">
+            <div>
+                © 2026 Mind Intelligence Systems swarm. All rights reserved.
+            </div>
+            <div class="flex gap-x-6 text-slate-500">
+                <a href="https://github.com/frankxai/mind-intelligence-systems" target="_blank" class="hover:text-white">Umbrella Repo</a>
+                <a href="https://frankx.ai" target="_blank" class="hover:text-white">frankx.ai</a>
+            </div>
+            <div>
+                Made with Three.js, GSAP & Lenis
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js + GSAP Interactive Logic -->
+    <script>
+        // Module database for interactive updates
+        const modules = {
+            'attention': {
+                name: 'Attention',
+                badge: '01 • Executive Lobe',
+                file: 'models/human-mind/attention.md',
+                color: 'rgba(34, 211, 238, 0.1)',
+                textColor: '#22d3ee',
+                repo: 'https://github.com/frankxai/agentic-mind-os',
+                desc: 'The selector and filtering gateway of the human mind model. Directs incoming data, feeds the daily task prioritizer, and drives active focus workflows.',
+                caps: ['mind-cartographer.agent', '01_Daily capture vault structure', 'Active recall generator skill'],
+                camera: { x: 0, y: 0.7, z: 3.5, rx: -0.1, ry: 0, rz: 0 }
+            },
+            'memory': {
+                name: 'Memory',
+                badge: '02 • Storage Lobe',
+                file: 'models/human-mind/memory.md',
+                color: 'rgba(52, 211, 153, 0.1)',
+                textColor: '#34d399',
+                repo: 'https://github.com/frankxai/awesome-mind-agent-skills',
+                desc: 'Long-term encoding, concept semantic links, and retrieval governors. Feeds the personal canonical knowledge vault and schedules active spaced reviews.',
+                caps: ['memory-governor.agent', 'personal-canon-builder skill', 'vault-template/03_Concepts'],
+                camera: { x: -1.8, y: -0.2, z: 2.8, rx: 0.1, ry: -0.5, rz: 0 }
+            },
+            'emotion': {
+                name: 'Emotion',
+                badge: '03 • Affective Lobe',
+                file: 'models/human-mind/emotion.md',
+                color: 'rgba(244, 63, 94, 0.1)',
+                textColor: '#f43f5e',
+                repo: 'https://github.com/frankxai/psychology-research-intelligence-system',
+                desc: 'Emotional regulation and affective state mapping. Essential for parsing qualitative psychometrics and structuring human-centric communication tunnels.',
+                caps: ['psychometrics-check validation skill', 'construct-mapper.agent', 'qualitative-analysis-agent'],
+                camera: { x: 1.8, y: -0.3, z: 2.5, rx: 0.1, ry: 0.4, rz: 0 }
+            },
+            'consciousness': {
+                name: 'Consciousness',
+                badge: '04 • Integration Core',
+                file: 'models/human-mind/consciousness.md',
+                color: 'rgba(167, 139, 250, 0.1)',
+                textColor: '#a78bfa',
+                repo: 'https://github.com/frankxai/mind-intelligence-systems',
+                desc: 'The integration layer of the entire swarm. Holds the registry, maps dependencies in the repo-mesh structure, and defines overall governance constraints.',
+                caps: ['repo-mesh.yaml dependency graph', 'AGENTS.md runtime governance', 'Human Mind Model shared ontology'],
+                camera: { x: 0, y: 0, z: 2.0, rx: 0.2, ry: Math.PI * 1.5, rz: 0 }
+            }
+        };
+
+        // Smooth Scrolling with Lenis
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.rafer(time); // wait, it should be lenis.raf(time)
+            requestAnimationFrame(raf);
+        }
+        // Fix typo: lenis.rafer is wrong, it is lenis.raf
+        function rafCorrect(time) {
+            lenis.raf(time);
+            requestAnimationFrame(rafCorrect);
+        }
+        requestAnimationFrame(rafCorrect);
+
+        // Three.js 3D Procedural Particle Brain Setup
+        let scene, camera, renderer, brainParticles, brainLines, markers = [];
+        let brainGroup;
+        const container = document.getElementById('webgl-canvas-container');
+
+        function initWebGL() {
+            scene = new THREE.Scene();
+            
+            // Set camera
+            camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(0, 0, 5);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+
+            // Group container for easy rotation
+            brainGroup = new THREE.Group();
+            scene.add(brainGroup);
+
+            // Ambient lights
+            const ambient = new THREE.AmbientLight(0x0f172a, 0.8);
+            scene.add(ambient);
+            
+            const pointLight1 = new THREE.PointLight(0x22d3ee, 1.5, 30);
+            pointLight1.position.set(5, 5, 5);
+            scene.add(pointLight1);
+
+            const pointLight2 = new THREE.PointLight(0xa78bfa, 1.5, 30);
+            pointLight2.position.set(-5, -5, 5);
+            scene.add(pointLight2);
+
+            // Create Procedural point cloud geometry
+            const particleCount = 4500;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount; i++) {
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(Math.random() * 2 - 1);
+                
+                // Mathematical shell mapping representing lobes
+                let rx = 1.6 + 0.22 * Math.sin(phi * 3.0) * Math.cos(theta * 4.0);
+                let ry = 1.15 + 0.12 * Math.cos(phi * 2.0);
+                let rz = 1.3 + 0.18 * Math.sin(phi * 2.5);
+                
+                const hemisphereSign = Math.random() > 0.5 ? 1 : -1;
+                let x = rx * Math.sin(phi) * Math.cos(theta);
+                let y = ry * Math.cos(phi);
+                let z = rz * Math.sin(phi) * Math.sin(theta);
+                
+                // Anatomical adjusters
+                if (y < -0.2) { // Cerebellum
+                    x *= 0.65;
+                    z *= 0.75;
+                    y -= 0.12;
+                } else { // Cerebrum
+                    x += hemisphereSign * 0.06;
+                    if (z > 0.3) {
+                        x *= 0.95;
+                        y *= 1.05;
+                    }
+                }
+                
+                positions[i * 3] = x;
+                positions[i * 3 + 1] = y;
+                positions[i * 3 + 2] = z;
+                
+                // Color gradient (cyan on top, violet/indigo on bottom)
+                const mixRatio = (y + 1.2) / 2.4;
+                colors[i * 3] = mixRatio * 0.45 + 0.1;       // Red
+                colors[i * 3 + 1] = 0.8;                     // Green
+                colors[i * 3 + 2] = 0.95 - mixRatio * 0.25;  // Blue
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            // Custom glowing round particle texture
+            const canvasMaterial = document.createElement('canvas');
+            canvasMaterial.width = 16;
+            canvasMaterial.height = 16;
+            const ctx = canvasMaterial.getContext('2d');
+            const grad = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
+            grad.addColorStop(0, 'rgba(255,255,255,1)');
+            grad.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 16, 16);
+            
+            const texture = new THREE.CanvasTexture(canvasMaterial);
+
+            const material = new THREE.PointsMaterial({
+                size: 0.035,
+                vertexColors: true,
+                map: texture,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            brainParticles = new THREE.Points(geometry, material);
+            brainGroup.add(brainParticles);
+
+            // Add animated neural fiber connection lines
+            const lineGeometry = new THREE.BufferGeometry();
+            const linePositions = [];
+            const lineColors = [];
+            
+            // Connect nearest point couples
+            const posArr = geometry.attributes.position.array;
+            for (let i = 0; i < particleCount; i += 18) {
+                const x1 = posArr[i * 3];
+                const y1 = posArr[i * 3 + 1];
+                const z1 = posArr[i * 3 + 2];
+                
+                for (let j = i + 1; j < i + 120; j += 25) {
+                    if (j >= particleCount) continue;
+                    const x2 = posArr[j * 3];
+                    const y2 = posArr[j * 3 + 1];
+                    const z2 = posArr[j * 3 + 2];
+                    
+                    const d = Math.sqrt((x1-x2)**2 + (y1-y2)**2 + (z1-z2)**2);
+                    if (d < 0.6) {
+                        linePositions.push(x1, y1, z1, x2, y2, z2);
+                        lineColors.push(0.14, 0.83, 0.93, 0.05, 0.65, 0.93);
+                    }
+                }
+            }
+
+            lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+            lineGeometry.setAttribute('color', new THREE.Float32BufferAttribute(lineColors, 3));
+            
+            const lineMaterial = new THREE.LineBasicMaterial({
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.15,
+                blending: THREE.AdditiveBlending
+            });
+
+            brainLines = new THREE.LineSegments(lineGeometry, lineMaterial);
+            brainGroup.add(brainLines);
+
+            // Add interactive module marker nodes
+            const markerCoords = [
+                { id: 'attention', pos: [0, 0.6, 1.1], color: 0x22d3ee },
+                { id: 'memory', pos: [-0.8, -0.15, 0.2], color: 0x34d399 },
+                { id: 'emotion', pos: [0.7, -0.25, 0.3], color: 0xf43f5e },
+                { id: 'consciousness', pos: [0, 0, 0], color: 0xa78bfa }
+            ];
+
+            markerCoords.forEach(mc => {
+                const geom = new THREE.SphereGeometry(0.08, 16, 16);
+                const mat = new THREE.MeshBasicMaterial({
+                    color: mc.color,
+                    transparent: true,
+                    opacity: 0.85
+                });
+                const mesh = new THREE.Mesh(geom, mat);
+                mesh.position.set(...mc.pos);
+                mesh.userData = { id: mc.id };
+                
+                // Add tiny surrounding glow ring
+                const ringGeom = new THREE.RingGeometry(0.12, 0.14, 16);
+                const ringMat = new THREE.MeshBasicMaterial({
+                    color: mc.color,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.4
+                });
+                const ring = new THREE.Mesh(ringGeom, ringMat);
+                mesh.add(ring);
+                
+                brainGroup.add(mesh);
+                markers.push(mesh);
+            });
+
+            // Smooth entrance fade-in
+            gsap.to(container, { opacity: 1, duration: 1.5 });
+
+            // Begin render loop
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Slow base rotation
+            if (brainGroup) {
+                brainGroup.rotation.y += 0.0015;
+            }
+            
+            // Pulse markers and rotate their rings
+            markers.forEach(m => {
+                const scale = 1 + 0.15 * Math.sin(Date.now() * 0.004);
+                m.scale.set(scale, scale, scale);
+                if (m.children[0]) {
+                    m.children[0].rotation.z += 0.01;
+                }
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        // Resize callback
+        window.addEventListener('resize', () => {
+            if (!camera || !renderer) return;
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        // Initialize WebGL
+        initWebGL();
+
+        // GSAP ScrollTrigger timeline to animate the brain position and rotation
+        gsap.registerPlugin(ScrollTrigger);
+
+        const scrollTimeline = gsap.timeline({
+            scrollTrigger: {
+                trigger: "main",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 1.0,
+                onUpdate: (self) => {
+                    // Update navigation links depending on active scroll position
+                    const sections = ['hero', 'swarm-mesh', 'interactive-brain', 'templates'];
+                    const progress = self.progress;
+                    const index = Math.floor(progress * sections.length);
+                    
+                    document.querySelectorAll('.nav-link').forEach((link, i) => {
+                        if (i === index) {
+                            link.classList.add('active');
+                        } else {
+                            link.classList.remove('active');
+                        }
+                    });
+                }
+            }
+        });
+
+        // Add steps to scroll timeline
+        // 1. Move brain from background of Hero to focal point on the right
+        scrollTimeline.fromTo(brainGroup.position, 
+            { x: 0, y: 0.1, z: 0 },
+            { x: 1.8, y: -0.2, z: 1.2, duration: 1 }
+        );
+        scrollTimeline.to(brainGroup.rotation, {
+            y: Math.PI * 0.8,
+            x: 0.25,
+            duration: 1
+        }, "<");
+
+        // 2. Rotate to attention lobe
+        scrollTimeline.to(brainGroup.position, { x: 1.6, y: -0.3, z: 1.5, duration: 1 });
+        scrollTimeline.to(brainGroup.rotation, { y: Math.PI * 1.2, x: 0.1, duration: 1 }, "<");
+
+        // 3. Zoom into memory lobe
+        scrollTimeline.to(brainGroup.position, { x: 1.9, y: 0.1, z: 2.2, duration: 1 });
+        scrollTimeline.to(brainGroup.rotation, { y: Math.PI * 1.6, x: -0.2, duration: 1 }, "<");
+
+        // 4. Focus on emotion lobe
+        scrollTimeline.to(brainGroup.position, { x: 1.5, y: -0.2, z: 1.8, duration: 1 });
+        scrollTimeline.to(brainGroup.rotation, { y: Math.PI * 2.2, x: 0.3, duration: 1 }, "<");
+
+        // 5. Centered zoom-in for consciousness core
+        scrollTimeline.to(brainGroup.position, { x: 0, y: -0.1, z: 2.6, duration: 1 });
+        scrollTimeline.to(brainGroup.rotation, { y: Math.PI * 3.0, x: 0.1, duration: 1 }, "<");
+
+
+        // IntersectionObserver to activate bento detail panels on scroll card highlight
+        const cards = document.querySelectorAll('.scroll-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const moduleName = entry.target.dataset.module;
+                if (entry.isIntersecting && moduleName) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-40');
+                    highlightModuleInPanel(moduleName);
+                } else {
+                    entry.target.classList.remove('opacity-100');
+                    entry.target.classList.add('opacity-40');
+                }
+            });
+        }, {
+            threshold: 0.5,
+            rootMargin: "-10% 0px -40% 0px"
+        });
+
+        cards.forEach(card => observer.observe(card));
+
+        // Update detail panel details dynamically
+        function highlightModuleInPanel(moduleId) {
+            const data = modules[moduleId];
+            if (!data) return;
+
+            const placeholder = document.getElementById('panel-placeholder');
+            const content = document.getElementById('panel-content');
+            
+            placeholder.classList.add('hidden');
+            content.classList.remove('hidden');
+
+            const badge = document.getElementById('panel-badge');
+            badge.innerText = data.badge;
+            badge.style.backgroundColor = data.color;
+            badge.style.color = data.textColor;
+
+            document.getElementById('panel-title').innerText = data.name;
+            document.getElementById('panel-file').innerText = data.file;
+            document.getElementById('panel-desc').innerText = data.desc;
+
+            // Render capabilities list
+            const capsList = document.getElementById('panel-caps');
+            capsList.innerHTML = '';
+            data.caps.forEach(cap => {
+                const item = document.createElement('div');
+                item.className = 'text-xs px-4 py-2.5 rounded-xl border border-slate-900 bg-slate-950/60 flex items-center text-slate-300';
+                item.innerHTML = `<span class="mr-2" style="color: ${data.textColor}">→</span> <span>${cap}</span>`;
+                capsList.appendChild(item);
+            });
+
+            // Set repo button URL
+            document.getElementById('panel-repo-btn').href = data.repo;
+            
+            // Update glow borders
+            const panel = document.getElementById('floating-detail-panel');
+            panel.style.borderColor = data.textColor + '33';
+            panel.style.boxShadow = `0 15px 35px -10px ${data.textColor}1a`;
+
+            // Brighten active Three.js marker
+            markers.forEach(m => {
+                if (m.userData.id === moduleId) {
+                    m.material.opacity = 1.0;
+                    m.scale.set(1.4, 1.4, 1.4);
+                } else {
+                    m.material.opacity = 0.5;
+                    m.scale.set(1.0, 1.0, 1.0);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
